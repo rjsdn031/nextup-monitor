@@ -102,6 +102,59 @@ export default function Page() {
 
   const canQuery = isValidDateKey(dateKey) && !loading;
 
+  const statusStyle = (
+    ok: boolean,
+    count: number | null
+  ): React.CSSProperties => {
+    if (!ok) {
+      return {
+        backgroundColor: "#ffebee",
+        color: "#c62828",
+        fontWeight: 600,
+      };
+    }
+
+    if (count === 0) {
+      return {
+        backgroundColor: "#fff8e1",
+        color: "#f57f17",
+        fontWeight: 600,
+      };
+    }
+
+    return {
+      backgroundColor: "#e8f5e9",
+      color: "#2e7d32",
+      fontWeight: 600,
+    };
+  };
+
+  const nextGoalStyle = (goal: string | null): React.CSSProperties => {
+    if (!goal || goal === "-") {
+      return {
+        backgroundColor: "#ffebee",
+        color: "#c62828",
+        fontWeight: 600,
+      };
+    }
+
+    const trimmed = goal.trim();
+
+    if (trimmed.length <= 2) {
+      return {
+        backgroundColor: "#fff8e1",
+        color: "#f57f17",
+        fontWeight: 600,
+      };
+    }
+
+    return {
+      backgroundColor: "#e8f5e9",
+      color: "#2e7d32",
+      fontWeight: 600,
+    };
+  };
+
   return (
     <main style={{ padding: 16, fontFamily: "system-ui" }}>
       <h1>NextUp Data Monitor</h1>
@@ -213,15 +266,32 @@ export default function Page() {
                   </span>
                 </div>
               </td>
-              <td>{r.usage.exists ? `OK (${r.usage.eventCount ?? "?"})` : "MISSING"}</td>
-              <td>{r.telemetry.exists ? `OK (${r.telemetry.eventCount ?? "?"})` : "MISSING"}</td>
-              <td>{r.survey.exists ? "OK" : "MISSING"}</td>
+              <td style={statusStyle(r.usage.exists, r.usage.eventCount)}>
+                {r.usage.exists
+                  ? `OK (${r.usage.eventCount ?? "?"})`
+                  : "MISSING"}
+              </td>
+              <td style={statusStyle(r.telemetry.exists, r.telemetry.eventCount)}>
+                {r.telemetry.exists
+                  ? `OK (${r.telemetry.eventCount ?? "?"})`
+                  : "MISSING"}
+              </td>
+              <td
+                style={
+                  r.survey.exists
+                    ? { backgroundColor: "#e8f5e9", color: "#2e7d32", fontWeight: 600 }
+                    : { backgroundColor: "#ffebee", color: "#c62828", fontWeight: 600 }
+                }
+              >
+                {r.survey.exists ? "OK" : "MISSING"}
+              </td>
               <td
                 style={{
                   maxWidth: 520,
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
+                  ...nextGoalStyle(r.survey.nextGoal),
                 }}
                 title={r.survey.nextGoal ?? ""}
               >
