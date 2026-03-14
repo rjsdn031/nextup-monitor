@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/dist/client/link";
 import { useEffect, useMemo, useState } from "react";
 
 type Row = {
@@ -257,14 +258,19 @@ export default function Page() {
           {sortedRows.map((r) => (
             <tr key={r.userId} style={{ borderTop: "1px solid #eee" }}>
               <td>
-                <div style={{ display: "flex", flexDirection: "column" }}>
-                  <span style={{ fontWeight: 600 }}>
-                    {r.profile?.name ?? "(이름 없음)"}
-                  </span>
-                  <span style={{ fontSize: 12, opacity: 0.6 }}>
-                    {r.userId}
-                  </span>
-                </div>
+                <Link
+                  href={`/users/${r.userId}?dateKey=${encodeURIComponent(dateKey)}`}
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
+                  <div style={{ display: "flex", flexDirection: "column" }}>
+                    <span style={{ fontWeight: 600 }}>
+                      {r.profile?.name ?? "(이름 없음)"}
+                    </span>
+                    <span style={{ fontSize: 12, opacity: 0.6 }}>
+                      {r.userId}
+                    </span>
+                  </div>
+                </Link>
               </td>
               <td style={statusStyle(r.usage.exists, r.usage.eventCount)}>
                 {r.usage.exists
